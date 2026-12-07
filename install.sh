@@ -42,4 +42,4 @@ mv chrctr.face.icon ${w}.face.icon
 sleep 1s
 echo -e "${GREEN}All is done! Your system will reboot now!"
 sleep 1s
-reboot
+systemctl reboot
