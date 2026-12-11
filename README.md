@@ -1,6 +1,9 @@
 # hypr-conf
-My personal Arch/Hyprland configuration.
+My personal Hyprland configuration.
 
+For now is avaliable:
+ - Arch (systemd init)
+ - Artix (OpenRC init)
 
 
 #####################
@@ -15,7 +18,7 @@ For good experience you need to get on your PC:
  - wlogout -- (logout menu)
  - wofi -- (launcher)
  - git -- (work with GitHub)
- - firefox -- (brouser)
+ - firefox -- (browser)
  - awww -- (wallpaper)
  - fish -- (shell)
 
