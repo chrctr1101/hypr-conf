@@ -53,11 +53,27 @@ elif [[ $INIT = "openrc" ]]; then
 	sudo rc-service sddm start
 fi
 
+if [[ $INIT = "openrc" ]]; then
+	echo "$ORANGE Warning! Adding pipewire to rc-service$NC"
+	sleep 1s
+	mkdir -p ~/.config/rc/init.d
+	cp ~/hypr-conf/packages/rc/pipewire ~/.config/rc/init.d
+	cp ~/hypr-conf/packages/rc/pipewire-pulse ~/.config/rc/init.d
+	cp ~/hypr-conf/packages/rc/wireplumber ~/.config/rc/init.d
+
+	chmod +x ~/.config/rc/init.d/*
+
+	rc-ipdate --user add pipewire default
+	rc-update --user add pipewire-pulse default
+	rc-update --user add wireplumber default
+fi
+       
+
 echo -e "${ORANGE}Warning! Install sddm theme${NC}"
 /usr/share/sddm/themes/SilentSDDM-1.5.0/install.sh
 cd /usr/share/sddm/faces
 w=whoami
-sudo mv chrctr.face.icon ${w}.face.icon
+sudo mv /usr/share/sddm/faces/chrctr.face.icon ${w}.face.icon
 sleep 1s
 echo -e "${GREEN}All is done! Your system will reboot now!"
 sleep 1s

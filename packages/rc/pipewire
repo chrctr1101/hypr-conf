@@ -1,0 +1,4 @@
+#!/usr/bin/openrc-run
+supervisor="supervise-daemon"
+description="Low-latency audio/video router and processor"
+command="/usr/bin/pipewire"

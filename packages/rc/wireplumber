@@ -1,0 +1,8 @@
+#!/usr/bin/openrc-run
+supervisor="supervise-daemon"
+description="Session / policy manage implementation for PipeWire"
+command="/usr/bin/wireplumber"
+depend() {
+	need pipewire
+	after pipewire-pulse
+}
