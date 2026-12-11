@@ -6,11 +6,24 @@ GREEN='\033[0;032m'
 BLUE='\033[0;034m'
 NC='\033[0m'
 
+if [[ -d /run/systemd/system  ]]; then
+	INIT="systemd"
+elif [[ -d /run/openrc ]]; then
+	INIT="openrc"
+else
+	echo "Current init-system is not supported for now"
+	exit 1
+fi
+
+echo "Found init-system $INIT"
+
+sleep 1.5s
+
 cd ./packages/
 
-for PKG1 in "fastfetch" "kitty" "fish" "hypr" "wlogout" "waybar"; do
-    cp -r $PKG1 ~/.config/
-    echo -e "${GREEN}${PKG1} is copied to your config directory${NC}"
+for PKG in "fastfetch" "kitty" "fish" "hypr" "wlogout" "waybar"; do
+    cp -r $PKG ~/.config/
+    echo -e "$GREEN$PKG is copied to your config directory${NC}"
 done
 
 sleep 1s
@@ -32,14 +45,26 @@ sleep 1s
 
 echo -e "${ORANGE}Warning! Trying to enable services${NC}"
 sleep 1s
-sudo systemctl enable sddm --now
+
+if [[ $INIT = "systemd" ]]; then
+	sudo systemctl enable sddm --now
+elif [[ $INIT = "openrc" ]]; then
+	sudo rc-update add sddm default
+	sudo rc-service sddm start
+fi
 
 echo -e "${ORANGE}Warning! Install sddm theme${NC}"
 /usr/share/sddm/themes/SilentSDDM-1.5.0/install.sh
 cd /usr/share/sddm/faces
 w=whoami
-mv chrctr.face.icon ${w}.face.icon
+sudo mv chrctr.face.icon ${w}.face.icon
 sleep 1s
 echo -e "${GREEN}All is done! Your system will reboot now!"
 sleep 1s
-systemctl reboot
+
+
+if [[ $INIT = "systemd" ]]; then
+	sudo systemctl reboot
+elif [[ $INIT = "openrc" ]]; then
+	sudo openrc-shutdown -r now
+fi
