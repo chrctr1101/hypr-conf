@@ -25,7 +25,7 @@ echo "Found init system -- $INIT"
 
 sleep 1.5s;
 
-for PKG in "kitty" "vim" "nano" "man" "hyprland" "uwsm" "waybar" "awww" "hyprlock" "fastfetch" "cmake" "git" "qt6" "firefox" "fish" "wlogout" "sddm" "pipewire" "pipewire-jack" "pipewire-pulse" "wireplumber"; do
+for PKG in "kitty" "vim" "nano" "man" "hyprland" "uwsm" "waybar" "awww" "hyprlock" "fastfetch" "cmake" "git" "qt6" "wofi" "nwg-look" "firefox" "fish" "wlogout" "sddm" "pipewire" "pipewire-jack" "pipewire-pulse" "wireplumber"; do
 	if command -v ${PKG} &>/dev/null; then
 		echo -e "${GREEN} ${PKG} is installed${NC}"
 		sleep 0.5s
