@@ -29,7 +29,8 @@ echo -e "${BLUE}Now we will change new shell (fish)\nEnter your password and the
 sleep 1s
 chsh
 
-cp -r packages/wallpapers/ ~/ && echo -e "${GREEN}Wallpapers is copied to your home directory${NC}" || echo -e "${RED}Error in copying wallpapers/${NC}"
+mkdir -p ~/Pictures
+cp -r packages/wallpapers/ ~/Pictures && echo -e "${GREEN}Wallpapers is copied to your home directory${NC}" || echo -e "${RED}Error in copying wallpapers/${NC}"
 
 echo -e "${ORANGE}Warning! Trying to copy sddm directory to your usr/share/ folder\nand sddm.conf to /etc${NC}"
 sudo cp -r packages/sddm/ /usr/share
@@ -92,7 +93,7 @@ w=whoami
 sudo mv /usr/share/sddm/faces/chrctr.face.icon ${w}.face.icon
 sleep 1s
 
-read -r -n 1 -p "Do you want to install yay for hyprshot? Warning! Using yay you must be sure that packages are safety [Y/n] " key
+read -r -n 1 -p "Do you want to install yay for hyprshot and wlogout? Warning! Using yay you must be sure that packages are safety [Y/n] " key
 if [[ "$key" =~ [nN] ]]; then
 	echo
 	echo -e "${BLUE}Skiping yay installation${NC}"
@@ -110,6 +111,7 @@ else
 		echo -e "${ORANGE}Installing hyprshot${NC}"
 		sleep 1s
 		yay -S hyprshot || echo -e "${RED}Error in installing hyprshot${NC}"
+		yay -S wlogout || echo -e "${RED}Error in installing wlogout${NC}"
 	fi
 fi	
 
