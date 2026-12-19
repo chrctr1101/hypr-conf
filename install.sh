@@ -11,7 +11,7 @@ if [[ -d /run/systemd/system  ]]; then
 elif [[ -d /run/openrc ]]; then
 	INIT="openrc"
 else
-	echo "Current init-system is not supported for now"
+	echo "${RED}Current init-system is not supported for now${NC}"
 	exit 1
 fi
 
@@ -21,7 +21,7 @@ sleep 1.5s
 
 
 for PKG in "fastfetch" "kitty" "fish" "hypr" "wlogout" "waybar"; do
-    cp -r packages/$PKG ~/.config/ && echo -e "$GREEN$PKG is copied to your config directory${NC}" || echo -e "${RED}Error in copying $PKG to your config directory"
+    cp -r packages/$PKG ~/.config/ && echo -e "$GREEN$PKG is copied to your config directory${NC}" || echo -e "${RED}Error in copying $PKG to your config directory${NC}"
 done
 
 sleep 1s
@@ -29,15 +29,34 @@ echo -e "${BLUE}Now we will change new shell (fish)\nEnter your password and the
 sleep 1s
 chsh
 
-cp -r wallpapers/ ~/ && echo -e "${GREEN}Wallpapers is copied to your home directory${NC}" || echo -e "${RED}Error in copying wallpapers/"
+cp -r packages/wallpapers/ ~/ && echo -e "${GREEN}Wallpapers is copied to your home directory${NC}" || echo -e "${RED}Error in copying wallpapers/${NC}"
 
 echo -e "${ORANGE}Warning! Trying to copy sddm directory to your usr/share/ folder\nand sddm.conf to /etc${NC}"
-sudo cp -r sddm/ /usr/share/ && echo -e "${NC}sddm/ to /usr/share/ ${GREEN}Done" || echo -e "${RED}Error in copying sddm/ to /usr/share"
-sudo cp sddm.conf /etc && echo -e "${NC}sddm.conf to /etc ${GREEN}Done" || echo -e "${RED}Error in copying sddm.conf to /etc"
+sudo cp -r packages/sddm/ /usr/share
+
+if [[ -d /usr/share/sddm ]]; then
+	echo -e "${NC}sddm/ to /usr/share/ ${GREEN}Done${NC}"
+else
+	echo -e "${RED}Error in copying sddm/ to /usr/share${NC}"
+fi
+
+sudo cp packages/sddm.conf /etc 
+
+if [[ -f /etc/sddm.conf ]]; then
+	echo -e "${NC}sddm.conf to /etc ${GREEN}Done${NC}"
+else
+	echo -e "${RED}Error in copying sddm.conf to /etc${NC}"
+fi
+
 sleep 1s
 
 echo -e "${ORANGE}Warning! Trying to copy wayland-sessions to your /usr/share/ folder${NC}"
-sudo cp -r wayland-sessions/ /usr/share/ || echo -e "${RED}Error in copying wayland-sessions/"
+sudo cp -r packages/wayland-sessions/ /usr/share/
+
+if [[ ! -d /usr/share/wayland-sessions ]]; then
+	echo -e "${RED}Error in copying wayland-sessions/${NC}"
+fi
+
 sleep 1s
 
 echo -e "${ORANGE}Warning! Trying to enable sddm service${NC}"
@@ -64,17 +83,35 @@ if [[ $INIT = "openrc" ]]; then
 	rc-update --user add pipewire-pulse default
 	rc-update --user add wireplumber default
 fi
-       
 
 echo -e "${ORANGE}Warning! Install sddm theme${NC}"
-/usr/share/sddm/themes/SilentSDDM-1.5.0/install.sh
+cd /usr/share/sddm/themes/SilentSDDM-1.5.0/
+./install.sh
 cd /usr/share/sddm/faces
 w=whoami
 sudo mv /usr/share/sddm/faces/chrctr.face.icon ${w}.face.icon
 sleep 1s
-echo -e "${GREEN}All is done! Your system will reboot now!"
-sleep 1s
 
+read -r -n 1 -p "Do you want to install yay for hyprshot? Warning! Using yay you must be sure that packages are safety [Y/n] " key
+if [[ "$key" =~ [nN] ]]; then
+	echo
+	echo -e "${BLUE}Skiping yay installation${NC}"
+	sleep 0.5s
+else
+	cd ~/
+	echo
+	echo -e "${ORANGE}Cloning yay repository from AUR${NC}"
+	git clone https://aur.archlinux.org/yay.git || echo -e "${RED}Error in cloning from remote repository${NC}" && break
+	echo -e "${ORANGE}Trying to build yay. You should to enter password sometimes${NC}"
+	sleep 1s
+	cd yay/ && makepkg -si || echo -e "${RED}Error in building yay${NC}"
+	cd ~
+	if [[ -d ~/yay/ ]]; then
+		echo -e "${ORANGE}Installing hyprshot${NC}"
+		sleep 1s
+		yay -S hyprshot || echo -e "${RED}Error in installing hyprshot${NC}"
+	fi
+fi	
 
 if [[ $INIT = "systemd" ]]; then
 	sudo systemctl reboot
