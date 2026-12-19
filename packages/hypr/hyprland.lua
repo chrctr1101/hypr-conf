@@ -56,7 +56,7 @@ hl.on("hyprland.start", function ()
      --hl.exec_cmd("kitty")
      hl.exec_cmd("waybar")
      hl.exec_cmd("awww-daemon &")
-     hl.exec_cmd("awww img ~/wallpapers/bg04.jpg")
+     hl.exec_cmd("awww img ~/Pictures/wallpapers/bg12.jpg")
      hl.exec_cmd(cursor)
 end)
 
@@ -313,6 +313,9 @@ hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_S
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+
+-- Hyprshot binds
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
