@@ -20,7 +20,7 @@ echo "Found init-system $INIT"
 sleep 1.5s
 
 
-for PKG in "fastfetch" "kitty" "fish" "hypr" "wlogout" "waybar"; do
+for PKG in "fastfetch" "kitty" "fish" "hypr" "wlogout" "waybar" "wofi"; do
     cp -r packages/$PKG ~/.config/ && echo -e "$GREEN$PKG is copied to your config directory${NC}" || echo -e "${RED}Error in copying $PKG to your config directory${NC}"
 done
 
@@ -114,6 +114,13 @@ else
 		yay -S wlogout || echo -e "${RED}Error in installing wlogout${NC}"
 	fi
 fi	
+
+echo -e "${ORANGE}Seting up GTK theme${NC}"
+
+cd ~/
+git clone https://github.com/vinceliuice/Graphite-gtk-theme.git
+cd Graphite-gtk-theme
+./install.sh
 
 if [[ $INIT = "systemd" ]]; then
 	sudo systemctl reboot
