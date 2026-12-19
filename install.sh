@@ -89,7 +89,7 @@ echo -e "${ORANGE}Warning! Install sddm theme${NC}"
 cd /usr/share/sddm/themes/SilentSDDM-1.5.0/
 ./install.sh
 cd /usr/share/sddm/faces
-w=whoami
+w="$(whoami)"
 sudo mv /usr/share/sddm/faces/chrctr.face.icon ${w}.face.icon
 sleep 1s
 
